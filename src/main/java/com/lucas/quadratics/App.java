@@ -16,10 +16,11 @@ public class App {
           "Podane argumenty nie są typu zmiennoprzecinkowego - nie mozna znalexc rozwiazania!");
     }
     Double delta = coeficiants[1] * coeficiants[1] - 4 * coeficiants[0] * coeficiants[2];
+    final Double epsilon = 1e-9;
 
-    if (delta < 0) {
+    if (delta < -epsilon) {
       System.out.println("To rownanie nie ma rozwiazan!");
-    } else if (delta == 0) {
+    } else if (delta <= epsilon) {
       System.out.println(
           "To rownanie ma jedno rozwiązenie podwójne: x = "
               + (-coeficiants[1] / (2 * coeficiants[0])));
