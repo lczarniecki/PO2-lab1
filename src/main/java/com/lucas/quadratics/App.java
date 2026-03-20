@@ -15,7 +15,21 @@ public class App {
       System.err.println(
           "Podane argumenty nie są typu zmiennoprzecinkowego - nie mozna znalexc rozwiazania!");
     }
+    Double delta = coeficiants[1] * coeficiants[1] - 4 * coeficiants[0] * coeficiants[2];
 
-    System.out.println("Hello World!");
+    if (delta < 0) {
+      System.out.println("To rownanie nie ma rozwiazan!");
+    } else if (delta == 0) {
+      System.out.println(
+          "To rownanie ma jedno rozwiązenie podwójne: x = "
+              + (-coeficiants[1] / (2 * coeficiants[0])));
+    } else {
+      System.out.println(
+          "To rownanie ma dwa rozwiązania: x = "
+              + ((-coeficiants[1] - Math.sqrt(delta)) / (2 * coeficiants[0]))
+              + " oraz x = "
+              + ((-coeficiants[1] + Math.sqrt(delta)) / (2 * coeficiants[0])));
+    }
+    System.exit(0);
   }
 }
