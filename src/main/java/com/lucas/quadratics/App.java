@@ -8,6 +8,14 @@ public class App {
       System.exit(1);
     }
 
+    Double coeficiants[] = new Double[3];
+    try {
+      for (int i = 0; i < 3; i++) coeficiants[i] = Double.parseDouble(args[i]);
+    } catch (Exception a) {
+      System.err.println(
+          "Podane argumenty nie są typu zmiennoprzecinkowego - nie mozna znalexc rozwiazania!");
+    }
+
     System.out.println("Hello World!");
   }
 }
